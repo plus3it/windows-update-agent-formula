@@ -22,4 +22,3 @@ The formula sets Windows Update Agent registry values with Salt `reg` states. It
 ### Formula-specific files
 
 - `windows-update-agent/map.jinja`: the list of supported registry keys and value names, with the type of each value. A pillar value is applied only for a key and value name listed here.
-- `tests/pillar/test-empty/`: contains only `.gitkeep`. `test.yml` does not use it.
