@@ -1,5 +1,4 @@
 [![license](https://img.shields.io/github/license/plus3it/windows-update-agent-formula.svg)](./LICENSE)
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/github/plus3it/windows-update-agent-formula?branch=master&svg=true)](https://ci.appveyor.com/project/plus3it/windows-update-agent-formula)
 
 # windows-update-agent-formula
 Salt formula to manage the configuration of the Windows Update Agent
@@ -52,7 +51,7 @@ configured by this formula. Detailed descriptions of the registry entries can
 be found in the previously-linked Microsoft Learn articles. If none of the
 pillar settings have a value, by default the formula will do nothing.  To
 remove undefined keys, see the configuration setting
-[remove-undefined-keys](#windows-update-agent:remove-undefined-keys).
+[remove-undefined-keys](#windows-update-agentlookupremove-undefined-keys).
 
 **Example -- Utilize an internal WSUS server for updates**:
 >Note the three settings below that have defined values...
@@ -95,7 +94,7 @@ windows-update-agent:
         UseWUServer: '1'
 ```
 
-**Example -- Utilize a the public Windows Update servers for updates**:
+**Example -- Utilize the public Windows Update servers for updates**:
 
 ```yaml
 windows-update-agent:
@@ -119,8 +118,8 @@ In the above:
 * The `HKLM...WindowsUpdate\AU` registry key-path defines _when_ scheduled updates are done:
     * Use of the `ScheduledInstall*` keys are enabled by setting the `AUOptions` key's value to `4`
     * Periodic updates are enabled via the `ScheduledInstallEveryWeek` key's (boolean) value
-    * Check-runs happen daily via the `ScheduledInstallDay` key's (numeric, `0` thorugh `7`) value
+    * Check-runs happen daily via the `ScheduledInstallDay` key's (numeric, `0` through `7`) value
     * Check-runs happen (relative to the system's timezone) at midnight via the `ScheduledInstallTime` key's (numeric, `0` through `23`) value
-* The `HKLM...WindowsUpdate\Orchestrator` registry key-path defines when addtional, non-scheduled updates may be done:
+* The `HKLM...WindowsUpdate\Orchestrator` registry key-path defines when additional, non-scheduled updates may be done:
     * Users are prompted to install any pending updates at shutdown via the `InstallAtShutdown` key's (boolean) value
     * Available updates are allowed to be applied before any person ever logs into the system via the `ScanBeforeInitialLogonAllowed` key's (boolean) value
