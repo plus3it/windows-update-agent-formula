@@ -32,7 +32,7 @@ wua_reg_{{ key }}_{{ vname }}:
 wua_service:
   service.running:
     - name: wuauserv
-    - onchanches_in:
+    - onchanges_in:
       - cmd: wua_reset
 
 wua_reset:
